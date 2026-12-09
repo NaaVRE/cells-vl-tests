@@ -170,13 +170,12 @@ for (arg in raw_args_list) {
 arg_value <- get_arg_value("id", opt, raw_args_list)
 id <- parse_value(arg_value, "id", "str")
 
-str_list <- list('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i',
-              'j', 'k', 'l', 'm', 'n', 'o', 'p', 'r')
+str_list <- list('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i','j', 'k', 'l', 'm', 'n', 'o', 'p', 'r')
 # capturing outputs
 print('Serialization of str_list')
 file <- file(paste0('/tmp/str_list_', id, '.json'))
 type = 'list'
-if (type == 'list'){
+if (type == 'list' && is.atomic(str_list)){
     writeLines(toJSON(str_list, auto_unbox=FALSE), file)
 } else {
     writeLines(toJSON(str_list, auto_unbox=TRUE), file)
