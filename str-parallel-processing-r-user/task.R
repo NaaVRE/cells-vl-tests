@@ -186,7 +186,7 @@ for (line in str_list) {
 print('Serialization of new_lines')
 file <- file(paste0('/tmp/new_lines_', id, '.json'))
 type = 'list'
-if (type == 'list'){
+if (type == 'list' && is.atomic(new_lines)){
     writeLines(toJSON(new_lines, auto_unbox=FALSE), file)
 } else {
     writeLines(toJSON(new_lines, auto_unbox=TRUE), file)
