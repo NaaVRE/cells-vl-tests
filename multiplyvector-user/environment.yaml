@@ -5,8 +5,8 @@ dependencies:
   - pip
   - nbconvert
   - r-jsonlite
+  - r-Rcpp
   - r-httr
   - r-readr
-  - r-Rcpp
   - papermill
   - ipykernel
